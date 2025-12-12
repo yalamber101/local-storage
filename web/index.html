@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="main w-[500px] border p-5">
+      <div class="name flex flex-col">
+        <h1 class="mx-[45%] text-3xl">Contact</h1>
+        <label for="">First Name</label>
+        <input
+          type="text"
+          placeholder="Enter Your First Name"
+          class="border"
+          id="first-name"
+        />
+        <label for=""> Last Name</label>
+        <input
+          type="text"
+          placeholder="Enter Your First Name "
+          class="border"
+          id="last-name"
+        />
+        <label for=""> phone</label>
+        <input type="text" class="border" id="phone" />
+      </div>
+      <h1>Date and Time</h1>
+      <div class="date flex w-[100%]">
+        <label for="">Date</label>
+        <input type="number" class="border flex-1" id="date" />
+        <label for="">Month</label>
+        <input type="number" class="border flex-1" id="month" />
+      </div>
+      <div class="time flex w-[100%] my-3">
+        <label for="">Year</label>
+        <input type="number" class="border flex-1" id="year" />
+        <label for="">Time</label>
+        <input type="number" class="border flex-1" id="time" />
+      </div>
+      <div class="sitting-preference">
+        <h1>Seating preference</h1>
+
+        <div class="indoor">
+          <input type="radio" id="indoor" name="preference" value="indoor" />
+          <label for="indoor">Indoor</label>
+        </div>
+
+        <div class="outdoor">
+          <input
+            type="radio"
+            id="outdoor"
+            name="preference"
+            value="outdoor"
+          />
+          <label for="outdoor">Outdoor</label>
+        </div>
+      </div>
+
+      <div class="textarea">
+        <h1>Additional Request</h1>
+        <textarea class="border w-full" id="textarea"></textarea>
+      </div>
+    </div>
+    <script src="value.js"></script>
+  </body>
+</html>
