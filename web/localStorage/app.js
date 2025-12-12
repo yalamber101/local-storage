@@ -1,47 +1,49 @@
-// // local storage
-
-// // seting the value
-// let fruit = "apple";
-// localStorage.setItem("name", "Yalamber");
-// localStorage.setItem("fruit", fruit);
-
-// localStorage.setItem("fruit", fruit);
-
-// let listOfstudent = ["yalamber", "ram", "sita"];
-// localStorage.setItem("students", listOfstudent);
-
-// // get value from local storage
-// let data = localStorage.getItem("students");
-// console.log(data);
-
-// // correct way to store array
-// localStorage.setItem("stu_lst", JSON.stringify(listOfstudent));
-
-// let students = JSON.parse(localStorage.getItem("students"));
-// console.log(students);
-// // ["yalamber", "ram", "sita"]
 let summitBtn = document.getElementById("summit-btn");
 let stuName = document.getElementById("name");
 let listStu = JSON.parse(localStorage.getItem("list")) || [];
 let listOfStudent = document.getElementById("list-of-student");
+
+// DISPLAY FUNCTION (correct one)
 function displayStudents() {
-  listOfStudent.innerHTML = ""; // clear list
-  listStu.forEach(function (student) {
+  listOfStudent.innerHTML = ""; // clear existing items
+
+  listStu.forEach(function (student, index) {
     let li = document.createElement("li");
-    li.textContent = student; // <-- use student name here
+    li.textContent = student;
+
+    let delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+
+    // delete the student
+    delBtn.onclick = function () {
+      deleteStudent(index);
+    };
+
+    li.appendChild(delBtn);
     listOfStudent.appendChild(li);
   });
 }
+
+// DELETE STUDENT FROM ARRAY + STORAGE + UI
+function deleteStudent(index) {
+  listStu.splice(index, 1); // remove by index
+  localStorage.setItem("list", JSON.stringify(listStu)); // save updated list
+  displayStudents(); // refresh UI
+}
+
+// SHOW SAVED STUDENTS
 displayStudents();
+
+// ADD NEW STUDENT
 summitBtn.addEventListener("click", function (e) {
   e.preventDefault();
 
   let name = stuName.value.trim();
-  if (name === "") return; // ignore empty input
+  if (name === "") return;
 
-  listStu.push(name); // add to array
-  localStorage.setItem("list", JSON.stringify(listStu)); // save to localStorage
+  listStu.push(name);
+  localStorage.setItem("list", JSON.stringify(listStu));
 
-  displayStudents(); // update displayed list
-  stuName.value = ""; // clear input
+  displayStudents();
+  stuName.value = "";
 });
